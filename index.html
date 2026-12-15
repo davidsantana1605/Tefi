@@ -109,12 +109,15 @@
 const BASE = {name:"Airbnb en Congreso", lat:-34.6094, lng:-58.3920};
 
 const DAYS = [
-  {id:"jue", tab:"Jue 17", sub:"Centro a pie", color:"var(--d1)", hex:"#e4572e",
-   title:"Jueves 17 · El centro a pie",
-   intro:"Check-in desde las 13:00. Todo el día caminando por el centro, y a la noche volvemos en subte.",
+  {id:"jue", tab:"Jue 17", sub:"Museo y centro", color:"var(--d1)", hex:"#e4572e",
+   title:"Jueves 17 · Museo Ferroviario y el centro a pie",
+   arrive:true,
+   intro:"El tren de Rosario llega a Retiro a las 12:22 según el horario de abril; revisar el pasaje, sobre todo después del descarrilamiento del 15 de diciembre. Bajamos y vamos directo al Museo Ferroviario, que está al lado. Después al depto (check-in desde las 13:00) y a la tarde caminamos el centro.",
    stops:[
+    {n:"Museo Nacional Ferroviario", lat:-34.5924, lng:-58.3734, wiki:"Museo Nacional Ferroviario", q:"Museo Nacional Ferroviario Buenos Aires Retiro",
+     t:"Locomotoras, vagones y objetos de la historia del tren en Argentina, en Av. del Libertador 405, a un par de cuadras de donde baja el tren. Abre todos los días de 10 a 20, sin reserva. Entrada $5.000 residentes y $7.000 extranjeros.", tags:["paid"], dia:"Apenas llegamos, unas 12:30 a 14:00", go:"A pie desde la estación Retiro. Después, al depto: Línea C hasta Av. de Mayo y la A hasta Congreso, o app con las valijas"},
     {n:"Congreso de la Nación", lat:-34.6098, lng:-58.3926, wiki:"Palacio del Congreso de la Nación Argentina", q:"Congreso Nación Argentina palacio",
-     t:"La plaza y el palacio, a pasos del departamento. Ideal para arrancar después del check-in.", tags:["free"]},
+     t:"La plaza y el palacio, a pasos del departamento. Ideal para arrancar la tarde después del check-in.", tags:["free"]},
     {n:"Confitería del Molino", lat:-34.6091, lng:-58.3919, wiki:"Confitería del Molino", q:"Confitería del Molino Buenos Aires",
      t:"Joya art nouveau frente al Congreso. Hay visitas guiadas gratis con inscripción previa.", tags:["free"]},
     {n:"Avenida de Mayo", lat:-34.6089, lng:-58.3830, wiki:"Avenida de Mayo", q:"Avenida de Mayo Buenos Aires",
@@ -177,18 +180,16 @@ const DAYS = [
     {n:"La Boca y Caminito", lat:-34.6393, lng:-58.3627, wiki:"Caminito", q:"Caminito La Boca",
      t:"Las casas de colores y el clima de barrio. Mejor de día.", tags:["free"], go:"Colectivo desde Parque Lezama. Vuelta: Línea C de San Juan a Av. de Mayo y combinación con la A"}
    ]},
-  {id:"lun", tab:"Lun 21", sub:"Jardín, museo y tren", color:"var(--d5)", hex:"#6c757d",
-   title:"Lunes 21 · Jardín Japonés, Museo Ferroviario y tren",
-   intro:"Check-out hasta las 11:00. Primero el Jardín Japonés al mediodía, después el Museo Ferroviario a la tarde, pegado a la estación Retiro, y de ahí caminamos al tren. El tren a Rosario sale de Retiro a las 19:55: conviene estar en la estación tipo 19:15. Vamos con las valijas todo el día, así que mejor moverse en app o taxi.",
+  {id:"lun", tab:"Lun 21", sub:"Jardín y tren", color:"var(--d5)", hex:"#6c757d",
+   title:"Lunes 21 · Jardín Japonés y tren",
+   intro:"Check-out hasta las 11:00. Jardín Japonés al mediodía y después a Retiro. El tren a Rosario sale a las 19:55: conviene estar en la estación tipo 19:15. Vamos con las valijas todo el día, así que mejor moverse en app o taxi.",
    stops:[
     {n:"Jardín Japonés", lat:-34.5753, lng:-58.4098, wiki:"Jardín Japonés (Buenos Aires)", q:"Jardín Japonés Palermo Buenos Aires",
-     t:"Estanques con carpas, puentes rojos y casa de té en Palermo, Av. Casares 3500. Abre todos los días de 10 a 18:45 (boletería hasta 18:30). Entrada $8.000 residentes con DNI y $24.000 no residentes.", tags:["paid"], dia:"Mediodía, unas 12:00 a 14:30", go:"App o taxi desde Congreso. En subte: Línea D hasta Plaza Italia"},
-    {n:"Museo Nacional Ferroviario", lat:-34.5924, lng:-58.3734, wiki:"Museo Nacional Ferroviario", q:"Museo Nacional Ferroviario Buenos Aires Retiro",
-     t:"Locomotoras, vagones y objetos de la historia del tren en Argentina, en Av. del Libertador 405. Abre todos los días de 10 a 20, sin reserva. Entrada $5.000 residentes y $7.000 extranjeros.", tags:["paid"], dia:"Tarde, unas 16:00 a 19:00", go:"Desde Palermo, app o taxi por Av. del Libertador"},
+     t:"Estanques con carpas, puentes rojos y casa de té en Palermo, Av. Casares 3500. Abre todos los días de 10 a 18:45 (boletería hasta 18:30). Entrada $8.000 residentes con DNI y $24.000 no residentes.", tags:["paid"], dia:"Mediodía, unas 12:00 a 15:00", go:"App o taxi desde Congreso. En subte: Línea D hasta Plaza Italia"},
     {n:"Estación Retiro (tren a Rosario)", lat:-34.5912, lng:-58.3746, wiki:"Estación Retiro Mitre", q:"Estación Retiro Mitre",
-     t:"Tren 277 a Rosario Norte: sale 19:55 y llega 03:29 del martes. Revisar el horario en el pasaje por si cambió.", tags:["free"], go:"A pie desde el museo, son un par de cuadras"},
+     t:"Tren 277 a Rosario Norte: sale 19:55 y llega 03:29 del martes. Revisar el horario en el pasaje por si cambió.", tags:["free"], go:"Desde Palermo, app o taxi por Av. del Libertador"},
     {n:"Unicenter (si quedó pendiente)", lat:-34.5086, lng:-58.5236, wiki:"Unicenter", q:"Unicenter Martínez shopping",
-     t:"Una última vuelta de compras. Queda en Martínez, lejos de Retiro: con el jardín y el museo el día queda justo, así que solo si sobra tiempo.", tags:["opt"], go:"App o taxi; con valijas es lo más cómodo"}
+     t:"Una última vuelta de compras. Queda en Martínez, lejos de Retiro, así que solo si sobra tiempo después del jardín.", tags:["opt"], go:"App o taxi; con valijas es lo más cómodo"}
    ]},
   {id:"extra", tab:"Opcionales", sub:"Para elegir", color:"var(--sun)", hex:"#c98f00",
    title:"Opcionales · Para elegir según las ganas",
@@ -280,7 +281,7 @@ function showDay(id, push){
       .bindPopup(`<b>${i+1}. ${esc(s.n)}</b><br>${esc(s.t)}${s.go?`<br><i>🚇 ${esc(s.go)}</i>`:""}`);
     m.addTo(layer); markers.push(m);
   });
-  if (d.id!=="extra") route.unshift([BASE.lat, BASE.lng]);
+  if (d.id!=="extra") { if (d.arrive && route.length) route.splice(1,0,[BASE.lat, BASE.lng]); else route.unshift([BASE.lat, BASE.lng]); }
   if (route.length>1 && d.id!=="extra") L.polyline(route, {color:d.hex, weight:4, opacity:.8, dashArray:"8 8"}).addTo(layer);
   if (pts.length>1) map.fitBounds(L.latLngBounds(pts), {padding:[30,30]});
   else map.setView(pts[0], 14);
