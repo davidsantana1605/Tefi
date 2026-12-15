@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buenos Aires · 17 al 21 de diciembre</title>
+<meta name="description" content="Nuestro itinerario por Buenos Aires: día por día, con mapa y fotos.">
+<meta name="theme-color" content="#74acdf">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root{
+    --sky:#74acdf; --sky-d:#3d7fbf; --sun:#f6b40e; --ink:#1d2433; --muted:#5d6778;
+    --bg:#f5f8fc; --card:#ffffff; --line:#e3e9f2; --free:#1f8a4c; --paid:#b45309;
+    --d1:#e4572e; --d2:#1b98e0; --d3:#7b2cbf; --d4:#2a9d8f; --d5:#6c757d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  header{position:relative;color:#fff;padding:28px 18px 22px;background:linear-gradient(160deg,#3d7fbf 0%,#74acdf 60%,#a9cdee 100%);overflow:hidden}
+  header .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35;transition:opacity .6s}
+  header .inner{position:relative;max-width:900px;margin:0 auto}
+  header small{display:inline-block;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;font-weight:600;letter-spacing:.02em}
+  header h1{margin:10px 0 6px;font-size:clamp(28px,7vw,44px);line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+  header p{margin:0;max-width:560px;font-size:15px;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chips span{background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px}
+  nav{position:sticky;top:0;z-index:1000;background:rgba(245,248,252,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;max-width:900px;margin:0 auto;scrollbar-width:none}
+  nav .tabs::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;text-align:left;line-height:1.15}
+  nav button b{display:block;font-size:15px}
+  nav button span{font-size:12px;color:var(--muted)}
+  nav button.on{color:#fff;border-color:transparent;background:var(--c)}
+  nav button.on span{color:rgba(255,255,255,.9)}
+  main{max-width:900px;margin:0 auto;padding:14px 14px 40px}
+  #map{height:46vh;min-height:280px;max-height:460px;border-radius:18px;box-shadow:0 6px 24px rgba(29,36,51,.12);border:1px solid var(--line);z-index:1}
+  .dayhead{margin:18px 2px 8px}
+  .dayhead h2{margin:0;font-size:22px}
+  .dayhead p{margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.4}
+  .stops{list-style:none;margin:0;padding:0;position:relative}
+  .stop{position:relative;display:grid;grid-template-columns:36px 1fr;gap:10px;margin:0 0 12px}
+  .stop::before{content:"";position:absolute;left:17px;top:36px;bottom:-14px;width:2px;background:var(--line)}
+  .stop:last-child::before{display:none}
+  .num{width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:1}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(29,36,51,.05);cursor:pointer;transition:transform .15s}
+  .card:active{transform:scale(.99)}
+  .photo{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#dbe8f6,#eef4fb);background-size:cover;background-position:center}
+  .photo .credit{position:absolute;right:6px;bottom:6px;font-size:10.5px;background:rgba(0,0,0,.5);color:#fff;padding:2px 6px;border-radius:6px;text-decoration:none}
+  .photo.none{display:none}
+  .body{padding:11px 13px 13px}
+  .body h3{margin:0 0 4px;font-size:17px}
+  .body p{margin:0;color:var(--muted);font-size:14px;line-height:1.42}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:#eef3f9;color:var(--ink)}
+  .tag.free{background:#e6f5ec;color:var(--free)}
+  .tag.paid{background:#fdf1e2;color:var(--paid)}
+  .tag.opt{background:#f1ecfa;color:#5b2a9b}
+  .tag.go{background:#eaf3fc;color:var(--sky-d)}
+  .tips{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .tips h2{margin:0 0 8px;font-size:18px}
+  .tips ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.5}
+  footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px;line-height:1.5}
+  footer a{color:var(--muted)}
+  .pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center}
+  .pin b{transform:rotate(45deg);color:#fff;font:700 13px system-ui}
+  .home{width:30px;height:30px;border-radius:9px;background:#1d2433;color:#fff;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);font-size:15px}
+  .leaflet-popup-content{margin:10px 12px;font:14px system-ui}
+  .leaflet-popup-content b{font-size:15px}
+  @media (min-width:760px){
+    .layout{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+    #map{position:sticky;top:76px;height:calc(100vh - 100px);max-height:none}
+    .dayhead{margin-top:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bg" id="heroBg"></div>
+  <div class="inner">
+    <small>Escapada a Buenos Aires</small>
+    <h1>Buenos Aires<br>17 al 21 de diciembre</h1>
+    <p>Nuestro plan día por día: casi todo gratis, mucho aire libre y moviéndonos en subte y tren. Tocá un día para ver el recorrido en el mapa, y tocá un lugar para ubicarlo.</p>
+    <div class="chips"><span>🏠 Airbnb en Congreso</span><span>🚇 Línea A Congreso · Línea B Callao</span><span>💳 SUBE cargada</span></div>
+  </div>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+  <div class="layout">
+    <div id="map" aria-label="Mapa del recorrido"></div>
+    <section id="day"></section>
+  </div>
+  <div class="tips">
+    <h2>Para tener en cuenta</h2>
+    <ul>
+      <li>La SUBE sirve para subte, tren y colectivo. Llevarla cargada.</li>
+      <li>En diciembre hace calor: lo de aire libre, mejor temprano o a la tarde. Agua y protector.</li>
+      <li>Lo único pago del plan es el Ecoparque. El Cementerio de la Recoleta es opcional y también se paga.</li>
+      <li>El sábado es el día más cargado. Si se hace largo, Unicenter queda para el lunes.</li>
+      <li>Horarios y precios pueden cambiar: conviene mirarlos el mismo día.</li>
+    </ul>
+  </div>
+</main>
+<footer>
+  Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>. Fotos: Wikipedia / Wikimedia Commons, con licencia libre (tocá el crédito de cada foto para ver la fuente).
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const BASE = {name:"Airbnb en Congreso", lat:-34.6094, lng:-58.3920};
+
+const DAYS = [
+  {id:"jue", tab:"Jue 17", sub:"Centro a pie", color:"var(--d1)", hex:"#e4572e",
+   title:"Jueves 17 · El centro a pie",
+   intro:"Check-in desde las 13:00. Todo el día caminando por el centro, y a la noche volvemos en subte.",
+   stops:[
+    {n:"Congreso de la Nación", lat:-34.6098, lng:-58.3926, wiki:"Palacio del Congreso de la Nación Argentina", q:"Congreso Nación Argentina palacio",
+     t:"La plaza y el palacio, a pasos del departamento. Ideal para arrancar después del check-in.", tags:["free"]},
+    {n:"Confitería del Molino", lat:-34.6091, lng:-58.3919, wiki:"Confitería del Molino", q:"Confitería del Molino Buenos Aires",
+     t:"Joya art nouveau frente al Congreso. Hay visitas guiadas gratis con inscripción previa.", tags:["free"]},
+    {n:"Avenida de Mayo", lat:-34.6089, lng:-58.3830, wiki:"Avenida de Mayo", q:"Avenida de Mayo Buenos Aires",
+     t:"El paseo clásico entre el Congreso y la Plaza de Mayo, lleno de edificios históricos.", tags:["free"]},
+    {n:"Palacio Barolo (hall)", lat:-34.6094, lng:-58.3858, wiki:"Palacio Barolo", q:"Palacio Barolo",
+     t:"Entramos a ver el hall, que es gratis. Queda de camino sobre la avenida.", tags:["free"]},
+    {n:"Café Tortoni", lat:-34.6087, lng:-58.3787, wiki:"Café Tortoni", q:"Café Tortoni Buenos Aires",
+     t:"El café más famoso de Buenos Aires, para una merienda si tenemos ganas.", tags:["opt"]},
+    {n:"Teatro Colón", lat:-34.6011, lng:-58.3831, wiki:"Teatro Colón", q:"Teatro Colón Buenos Aires",
+     t:"Lo vemos por fuera, iluminado a la noche.", tags:["free"]},
+    {n:"Obelisco", lat:-34.6037, lng:-58.3816, wiki:"Obelisco de Buenos Aires", q:"Obelisco de Buenos Aires",
+     t:"La foto obligada en la 9 de Julio.", tags:["free"], go:"Vuelta: Línea B de Carlos Pellegrini a Callao"}
+   ]},
+  {id:"vie", tab:"Vie 18", sub:"Río y naturaleza", color:"var(--d2)", hex:"#1b98e0",
+   title:"Viernes 18 · Puerto Madero y la Reserva",
+   intro:"Bajamos a Plaza de Mayo en subte y seguimos caminando hasta el río. La tarde es para la naturaleza.",
+   stops:[
+    {n:"Plaza de Mayo", lat:-34.6083, lng:-58.3712, wiki:"Plaza de Mayo", q:"Plaza de Mayo Casa Rosada",
+     t:"La Casa Rosada, el Cabildo y la Catedral, todo alrededor de la plaza.", tags:["free"], go:"Línea A de Congreso a Plaza de Mayo"},
+    {n:"Puerto Madero", lat:-34.6105, lng:-58.3640, wiki:"Puerto Madero", q:"Puerto Madero diques",
+     t:"Caminata por los diques y los viejos depósitos de ladrillo.", tags:["free"]},
+    {n:"Reserva Ecológica Costanera Sur", lat:-34.6130, lng:-58.3545, wiki:"Reserva Ecológica Costanera Sur", q:"Reserva Ecológica Costanera Sur",
+     t:"La tarde entera entre lagunas, aves y senderos junto al río. Cierra a las 19:00.", tags:["free"]},
+    {n:"Puente de la Mujer", lat:-34.6080, lng:-58.3654, wiki:"Puente de la Mujer", q:"Puente de la Mujer Calatrava",
+     t:"Atardecer y cena con vista al dique.", tags:["free"]}
+   ]},
+  {id:"sab", tab:"Sáb 19", sub:"Recoleta a Belgrano", color:"var(--d3)", hex:"#7b2cbf",
+   title:"Sábado 19 · Parques, Barrio Chino y shopping",
+   intro:"El día más cargado. El recorrido va siempre hacia el norte, así no volvemos sobre nuestros pasos.",
+   stops:[
+    {n:"Plaza Francia", lat:-34.5853, lng:-58.3925, wiki:"Plaza Francia (Buenos Aires)", q:"Plaza Francia Recoleta",
+     t:"Plaza verde en Recoleta, al lado del Cementerio.", tags:["free"], go:"Línea A a Plaza Miserere y la H a Facultad de Derecho"},
+    {n:"Museo Nacional de Bellas Artes", lat:-34.5839, lng:-58.3929, wiki:"Museo Nacional de Bellas Artes (Argentina)", q:"Museo Nacional de Bellas Artes Buenos Aires",
+     t:"Hoy lo vemos por fuera. Si queremos entrar, el domingo a la mañana (entrada a voluntad).", tags:["free"]},
+    {n:"Floralis Genérica", lat:-34.5816, lng:-58.3932, wiki:"Floralis Genérica", q:"Floralis Genérica",
+     t:"La flor gigante de acero en la plaza de las Naciones Unidas.", tags:["free"]},
+    {n:"Jardín Botánico", lat:-34.5823, lng:-58.4170, wiki:"Jardín Botánico Carlos Thays", q:"Jardín Botánico Carlos Thays",
+     t:"Gratis. Visitas guiadas a las 10:30 y a las 15:00, sin inscripción.", tags:["free"], go:"Líneas H y D hasta Plaza Italia"},
+    {n:"Ecoparque", lat:-34.5770, lng:-58.4130, wiki:"Ecoparque Interactivo de Buenos Aires", q:"Ecoparque Buenos Aires",
+     t:"Justo enfrente del Botánico. Abre de 11 a 18 h. Entrada general $9.871, lo único pago del plan.", tags:["paid"]},
+    {n:"El Rosedal", lat:-34.5717, lng:-58.4186, wiki:"Paseo El Rosedal", q:"Rosedal de Palermo",
+     t:"Miles de rosas junto al lago de los Bosques de Palermo. Cierra a las 18:00.", tags:["free"]},
+    {n:"Barrio Chino", lat:-34.5585, lng:-58.4500, wiki:"Barrio Chino (Buenos Aires)", q:"Barrio Chino Belgrano Arribeños",
+     t:"Paseo por la calle Arribeños y algo rico para comer en la calle.", tags:["free"], go:"Línea D hasta Juramento"},
+    {n:"Unicenter", lat:-34.5086, lng:-58.5236, wiki:"Unicenter", q:"Unicenter Martínez shopping",
+     t:"El shopping más grande del país. Si se hace largo, lo dejamos para el lunes.", tags:["opt"], go:"Colectivo o app desde Belgrano. De noche, mejor app"}
+   ]},
+  {id:"dom", tab:"Dom 20", sub:"San Telmo y La Boca", color:"var(--d4)", hex:"#2a9d8f",
+   title:"Domingo 20 · Feria de San Telmo y La Boca",
+   intro:"Domingo de feria. Bajamos por Defensa entre los puestos y terminamos en La Boca.",
+   stops:[
+    {n:"Bellas Artes por dentro", lat:-34.5839, lng:-58.3929, wiki:"Museo Nacional de Bellas Artes (Argentina)", q:"Museo Nacional de Bellas Artes Buenos Aires",
+     t:"Opcional a la mañana, con entrada a voluntad.", tags:["opt"]},
+    {n:"Plaza de Mayo", lat:-34.6083, lng:-58.3712, wiki:"Cabildo de Buenos Aires", q:"Cabildo Buenos Aires",
+     t:"Punto de partida para bajar por la calle Defensa.", tags:["free"], go:"Línea A a Plaza de Mayo"},
+    {n:"Feria de San Telmo", lat:-34.6206, lng:-58.3716, wiki:"Feria de San Pedro Telmo", q:"Feria de San Telmo Plaza Dorrego",
+     t:"Antigüedades, artesanías y tango en la calle. Solo los domingos.", tags:["free"]},
+    {n:"Parque Lezama", lat:-34.6280, lng:-58.3697, wiki:"Parque Lezama", q:"Parque Lezama",
+     t:"Un parque con barrancas y árboles enormes para descansar un rato.", tags:["free"]},
+    {n:"La Boca y Caminito", lat:-34.6393, lng:-58.3627, wiki:"Caminito", q:"Caminito La Boca",
+     t:"Las casas de colores y el clima de barrio. Mejor de día.", tags:["free"], go:"Colectivo desde Parque Lezama. Vuelta: Línea C de San Juan a Av. de Mayo y combinación con la A"}
+   ]},
+  {id:"lun", tab:"Lun 21", sub:"Regreso", color:"var(--d5)", hex:"#6c757d",
+   title:"Lunes 21 · Check-out y regreso",
+   intro:"Check-out hasta las 11:00. Si no fuimos el sábado, Unicenter queda sobre la Panamericana, camino a Rosario.",
+   stops:[
+    {n:"Unicenter (si quedó pendiente)", lat:-34.5086, lng:-58.5236, wiki:"Unicenter", q:"Unicenter Martínez shopping",
+     t:"Una última vuelta de compras antes de volver.", tags:["opt"]}
+   ]},
+  {id:"extra", tab:"Opcional", sub:"Si sobra tiempo", color:"var(--sun)", hex:"#c98f00",
+   title:"Opcional · Cementerio de la Recoleta",
+   intro:"Queda al lado de Plaza Francia, así que lo decidimos en el momento.",
+   stops:[
+    {n:"Cementerio de la Recoleta", lat:-34.5875, lng:-58.3934, wiki:"Cementerio de la Recoleta", q:"Cementerio de la Recoleta",
+     t:"Uno de los cementerios más impresionantes del mundo. Entrada $6.010.", tags:["paid","opt"]}
+   ]}
+];
+
+const TAGTXT = {free:"Gratis", paid:"Pago", opt:"Opcional"};
+
+/* ---------- Fotos desde Wikipedia (licencias libres) ---------- */
+const photoCache = {};
+async function getPhoto(stop){
+  const key = stop.wiki;
+  if (photoCache[key]) return photoCache[key];
+  const p = (async () => {
+    const base = "https://es.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=900";
+    try{
+      let r = await fetch(base + "&titles=" + encodeURIComponent(stop.wiki)).then(x=>x.json());
+      let pg = Object.values((r.query||{}).pages||{})[0];
+      if (!pg || !pg.thumbnail){
+        r = await fetch(base + "&generator=search&gsrlimit=3&gsrsearch=" + encodeURIComponent(stop.q)).then(x=>x.json());
+        const pages = Object.values((r.query||{}).pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+        pg = pages.find(x=>x.thumbnail);
+      }
+      if (pg && pg.thumbnail) return {src:pg.thumbnail.source, page:pg.fullurl || ("https://es.wikipedia.org/wiki/"+encodeURIComponent(pg.title))};
+    }catch(e){}
+    return null;
+  })();
+  photoCache[key] = p;
+  return p;
+}
+
+/* ---------- Mapa ---------- */
+const map = L.map("map", {zoomControl:true, scrollWheelZoom:false, tap:true});
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  subdomains:"abcd", maxZoom:19,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+}).addTo(map);
+
+L.marker([BASE.lat, BASE.lng], {icon:L.divIcon({className:"", html:'<div class="home">🏠</div>', iconSize:[30,30], iconAnchor:[15,15]})})
+  .addTo(map).bindPopup("<b>Airbnb en Congreso</b><br>Nuestra base. Subte: Congreso (A) y Callao (B)");
+
+let layer = L.layerGroup().addTo(map);
+let markers = [];
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function showDay(id, push){
+  const d = DAYS.find(x=>x.id===id) || DAYS[0];
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.id===d.id));
+  const on = document.querySelector('nav button.on'); if (on) on.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
+  if (push) history.replaceState(null, "", "#"+d.id);
+
+  layer.clearLayers(); markers = [];
+  const pts = [];
+  if (d.id!=="extra" && d.id!=="lun") pts.push([BASE.lat, BASE.lng]);
+  d.stops.forEach((s,i)=>{
+    pts.push([s.lat, s.lng]);
+    const m = L.marker([s.lat, s.lng], {icon:L.divIcon({className:"", html:`<div class="pin" style="--c:${d.hex}"><b>${i+1}</b></div>`, iconSize:[30,30], iconAnchor:[15,30], popupAnchor:[0,-28]})})
+      .bindPopup(`<b>${i+1}. ${esc(s.n)}</b><br>${esc(s.t)}${s.go?`<br><i>🚇 ${esc(s.go)}</i>`:""}`);
+    m.addTo(layer); markers.push(m);
+  });
+  if (pts.length>1) L.polyline(pts, {color:d.hex, weight:4, opacity:.8, dashArray:"8 8"}).addTo(layer);
+  if (pts.length>1) map.fitBounds(L.latLngBounds(pts), {padding:[30,30]});
+  else map.setView(pts[0], 14);
+
+  const sec = document.getElementById("day");
+  sec.style.setProperty("--c", d.hex);
+  sec.innerHTML = `<div class="dayhead"><h2>${esc(d.title)}</h2><p>${esc(d.intro)}</p></div>
+  <ol class="stops">${d.stops.map((s,i)=>`
+    <li class="stop" style="--c:${d.hex}">
+      <div class="num">${i+1}</div>
+      <article class="card" data-i="${i}">
+        <div class="photo" id="ph-${d.id}-${i}"></div>
+        <div class="body">
+          <h3>${esc(s.n)}</h3>
+          <p>${esc(s.t)}</p>
+          <div class="tags">${s.tags.map(t=>`<span class="tag ${t}">${TAGTXT[t]}</span>`).join("")}${s.go?`<span class="tag go">🚇 ${esc(s.go)}</span>`:""}</div>
+        </div>
+      </article>
+    </li>`).join("")}</ol>`;
+
+  sec.querySelectorAll(".card").forEach(c=>c.addEventListener("click", ()=>{
+    const i = +c.dataset.i, s = d.stops[i];
+    map.flyTo([s.lat, s.lng], 16, {duration:.6});
+    markers[i].openPopup();
+    if (window.innerWidth < 760) document.getElementById("map").scrollIntoView({behavior:"smooth", block:"center"});
+  }));
+
+  d.stops.forEach(async (s,i)=>{
+    const el = document.getElementById(`ph-${d.id}-${i}`);
+    const ph = await getPhoto(s);
+    if (!el) return;
+    if (ph){
+      el.style.backgroundImage = `url("${ph.src}")`;
+      el.innerHTML = `<a class="credit" href="${ph.page}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Foto: Wikipedia</a>`;
+    } else el.classList.add("none");
+  });
+}
+
+const tabs = document.getElementById("tabs");
+DAYS.forEach(d=>{
+  const b = document.createElement("button");
+  b.dataset.id = d.id; b.style.setProperty("--c", d.hex);
+  b.innerHTML = `<b>${d.tab}</b><span>${d.sub}</span>`;
+  b.onclick = ()=>showDay(d.id, true);
+  tabs.appendChild(b);
+});
+
+showDay((location.hash||"").slice(1) || "jue", false);
+
+getPhoto({wiki:"Obelisco de Buenos Aires", q:"Obelisco de Buenos Aires"}).then(ph=>{
+  if (ph) document.getElementById("heroBg").style.backgroundImage = `url("${ph.src}")`;
+});
+</script>
+</body>
+</html>
