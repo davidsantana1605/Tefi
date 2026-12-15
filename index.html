@@ -271,14 +271,17 @@ function showDay(id, push){
 
   layer.clearLayers(); markers = [];
   const pts = [];
-  if (d.id!=="extra" && d.id!=="lun") pts.push([BASE.lat, BASE.lng]);
+  if (d.id!=="extra") pts.push([BASE.lat, BASE.lng]);
+  const route = [];
   d.stops.forEach((s,i)=>{
     pts.push([s.lat, s.lng]);
+    if (!(s.tags||[]).includes("opt")) route.push([s.lat, s.lng]);
     const m = L.marker([s.lat, s.lng], {icon:L.divIcon({className:"", html:`<div class="pin" style="--c:${d.hex}"><b>${i+1}</b></div>`, iconSize:[30,30], iconAnchor:[15,30], popupAnchor:[0,-28]})})
       .bindPopup(`<b>${i+1}. ${esc(s.n)}</b><br>${esc(s.t)}${s.go?`<br><i>🚇 ${esc(s.go)}</i>`:""}`);
     m.addTo(layer); markers.push(m);
   });
-  if (pts.length>1 && d.id!=="extra") L.polyline(pts, {color:d.hex, weight:4, opacity:.8, dashArray:"8 8"}).addTo(layer);
+  if (d.id!=="extra") route.unshift([BASE.lat, BASE.lng]);
+  if (route.length>1 && d.id!=="extra") L.polyline(route, {color:d.hex, weight:4, opacity:.8, dashArray:"8 8"}).addTo(layer);
   if (pts.length>1) map.fitBounds(L.latLngBounds(pts), {padding:[30,30]});
   else map.setView(pts[0], 14);
 
