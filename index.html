@@ -54,6 +54,7 @@
   .tag.free{background:#e6f5ec;color:var(--free)}
   .tag.paid{background:#fdf1e2;color:var(--paid)}
   .tag.opt{background:#f1ecfa;color:#5b2a9b}
+  .tag.fit{background:#fff4d6;color:#7a5500}
   .tag.go{background:#eaf3fc;color:var(--sky-d)}
   .tips{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
   .tips h2{margin:0 0 8px;font-size:18px}
@@ -93,7 +94,7 @@
     <ul>
       <li>La SUBE sirve para subte, tren y colectivo. Llevarla cargada.</li>
       <li>En diciembre hace calor: lo de aire libre, mejor temprano o a la tarde. Agua y protector.</li>
-      <li>Lo único pago del plan es el Ecoparque. El Cementerio de la Recoleta es opcional y también se paga.</li>
+      <li>Lo único pago del plan es el Ecoparque. En la pestaña Opcionales hay más ideas para elegir; el Cementerio de la Recoleta también se paga.</li>
       <li>El sábado es el día más cargado. Si se hace largo, Unicenter queda para el lunes.</li>
       <li>Horarios y precios pueden cambiar: conviene mirarlos el mismo día.</li>
     </ul>
@@ -183,12 +184,36 @@ const DAYS = [
     {n:"Unicenter (si quedó pendiente)", lat:-34.5086, lng:-58.5236, wiki:"Unicenter", q:"Unicenter Martínez shopping",
      t:"Una última vuelta de compras antes de volver.", tags:["opt"]}
    ]},
-  {id:"extra", tab:"Opcional", sub:"Si sobra tiempo", color:"var(--sun)", hex:"#c98f00",
-   title:"Opcional · Cementerio de la Recoleta",
-   intro:"Queda al lado de Plaza Francia, así que lo decidimos en el momento.",
+  {id:"extra", tab:"Opcionales", sub:"Para elegir", color:"var(--sun)", hex:"#c98f00",
+   title:"Opcionales · Para elegir según las ganas",
+   intro:"Ideas extra, casi todas gratis y al aire libre, para sumar al día que mejor nos quede. Cada una dice con qué día combina.",
    stops:[
+    {n:"Galerías Pacífico", lat:-34.5990, lng:-58.3747, wiki:"Galerías Pacífico", q:"Galerías Pacífico cúpula murales",
+     t:"Entrar es gratis para ver la cúpula pintada por grandes artistas argentinos. Está sobre la calle Florida.", tags:["free"], dia:"Combina con el jueves"},
+    {n:"Plaza San Martín", lat:-34.5953, lng:-58.3753, wiki:"Plaza San Martín (Buenos Aires)", q:"Plaza San Martín Retiro Buenos Aires",
+     t:"Una plaza con barrancas y árboles enormes, ideal para descansar a la sombra. Al lado está el edificio Kavanagh.", tags:["free"], dia:"Combina con el jueves"},
+    {n:"Catedral Metropolitana", lat:-34.6077, lng:-58.3731, wiki:"Catedral metropolitana de Buenos Aires", q:"Catedral Metropolitana Buenos Aires",
+     t:"Frente a Plaza de Mayo. Se puede entrar gratis y ver el mausoleo de San Martín.", tags:["free"], dia:"Combina con el viernes o el domingo"},
+    {n:"Fuente de las Nereidas", lat:-34.6150, lng:-58.3612, wiki:"Fuente de las Nereidas", q:"Fuente de las Nereidas Lola Mora",
+     t:"La fuente de mármol de Lola Mora, sobre la Costanera Sur, a pasos de la entrada de la Reserva.", tags:["free"], dia:"Combina con el viernes"},
+    {n:"El Ateneo Grand Splendid", lat:-34.5959, lng:-58.3942, wiki:"El Ateneo Grand Splendid", q:"El Ateneo Grand Splendid librería",
+     t:"Una librería dentro de un teatro antiguo, considerada de las más lindas del mundo. Entrar es gratis.", tags:["free"], dia:"Combina con el sábado"},
     {n:"Cementerio de la Recoleta", lat:-34.5875, lng:-58.3934, wiki:"Cementerio de la Recoleta", q:"Cementerio de la Recoleta",
-     t:"Uno de los cementerios más impresionantes del mundo. Entrada $6.010.", tags:["paid","opt"]}
+     t:"Uno de los cementerios más impresionantes del mundo, pegado a Plaza Francia. Entrada $6.010.", tags:["paid"], dia:"Combina con el sábado"},
+    {n:"Bosques de Palermo y sus lagos", lat:-34.5745, lng:-58.4165, wiki:"Parque Tres de Febrero", q:"Parque Tres de Febrero Bosques de Palermo",
+     t:"Pasto, lagos y mucha sombra para un picnic o una caminata larga, al lado del Rosedal.", tags:["free"], dia:"Combina con el sábado"},
+    {n:"Planetario Galileo Galilei", lat:-34.5697, lng:-58.4116, wiki:"Planetario Galileo Galilei", q:"Planetario Galileo Galilei Buenos Aires",
+     t:"El edificio redondo es lindo para fotos por fuera. Los espectáculos de adentro se pagan.", tags:["free"], dia:"Combina con el sábado"},
+    {n:"Palermo Soho", lat:-34.5886, lng:-58.4304, wiki:"Palermo Soho", q:"Palermo Soho Plaza Serrano",
+     t:"Calles arboladas con murales, ferias y cafés alrededor de Plaza Serrano. Ideal para caminar sin apuro.", tags:["free"], dia:"Combina con el sábado"},
+    {n:"Parque de la Memoria", lat:-34.5455, lng:-58.4405, wiki:"Parque de la Memoria", q:"Parque de la Memoria Costanera Norte",
+     t:"Un parque abierto frente al río, con mucho verde y vista al agua.", tags:["free"], dia:"Para una tarde tranquila"},
+    {n:"Mercado de San Telmo", lat:-34.6211, lng:-58.3721, wiki:"Mercado de San Telmo", q:"Mercado de San Telmo",
+     t:"Un mercado techado de hierro de 1897, con puestos de antigüedades y comida. Pasear es gratis.", tags:["free"], dia:"Combina con el domingo"},
+    {n:"Usina del Arte", lat:-34.6290, lng:-58.3567, wiki:"Usina del Arte", q:"Usina del Arte La Boca",
+     t:"Una vieja usina eléctrica convertida en centro cultural en La Boca, con muestras y actividades.", tags:["free"], dia:"Combina con el domingo"},
+    {n:"Tigre y Puerto de Frutos", lat:-34.4155, lng:-58.5820, wiki:"Puerto de Frutos", q:"Puerto de Frutos Tigre",
+     t:"Un día de río en el Delta: paseo por la costanera y el mercado del Puerto de Frutos.", tags:["free"], go:"Tren Mitre desde Retiro hasta Tigre", dia:"Si quieren un día distinto"}
    ]}
 ];
 
@@ -247,7 +272,7 @@ function showDay(id, push){
       .bindPopup(`<b>${i+1}. ${esc(s.n)}</b><br>${esc(s.t)}${s.go?`<br><i>🚇 ${esc(s.go)}</i>`:""}`);
     m.addTo(layer); markers.push(m);
   });
-  if (pts.length>1) L.polyline(pts, {color:d.hex, weight:4, opacity:.8, dashArray:"8 8"}).addTo(layer);
+  if (pts.length>1 && d.id!=="extra") L.polyline(pts, {color:d.hex, weight:4, opacity:.8, dashArray:"8 8"}).addTo(layer);
   if (pts.length>1) map.fitBounds(L.latLngBounds(pts), {padding:[30,30]});
   else map.setView(pts[0], 14);
 
@@ -262,7 +287,7 @@ function showDay(id, push){
         <div class="body">
           <h3>${esc(s.n)}</h3>
           <p>${esc(s.t)}</p>
-          <div class="tags">${s.tags.map(t=>`<span class="tag ${t}">${TAGTXT[t]}</span>`).join("")}${s.go?`<span class="tag go">🚇 ${esc(s.go)}</span>`:""}</div>
+          <div class="tags">${s.tags.map(t=>`<span class="tag ${t}">${TAGTXT[t]}</span>`).join("")}${s.dia?`<span class="tag fit">📅 ${esc(s.dia)}</span>`:""}${s.go?`<span class="tag go">🚇 ${esc(s.go)}</span>`:""}</div>
         </div>
       </article>
     </li>`).join("")}</ol>`;
