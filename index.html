@@ -100,7 +100,7 @@
   </div>
 </main>
 <footer>
-  Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>. Fotos: Wikipedia / Wikimedia Commons, con licencia libre (tocá el crédito de cada foto para ver la fuente).
+  Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Fotos: Wikipedia / Wikimedia Commons, con licencia libre (tocá el crédito de cada foto para ver la fuente).
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -219,9 +219,9 @@ async function getPhoto(stop){
 
 /* ---------- Mapa ---------- */
 const map = L.map("map", {zoomControl:true, scrollWheelZoom:false, tap:true});
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  subdomains:"abcd", maxZoom:19,
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom:19,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
 L.marker([BASE.lat, BASE.lng], {icon:L.divIcon({className:"", html:'<div class="home">🏠</div>', iconSize:[30,30], iconAnchor:[15,15]})})
